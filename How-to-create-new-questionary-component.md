@@ -19,3 +19,4 @@ add the definition to registry by adding it to the registry array in src/compone
 
 ## Create QuestionTemplateRelationIntervalForm
 Contains Formik form for configs
+Stub with placholders and see if everything renders so far
