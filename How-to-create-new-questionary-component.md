@@ -1,3 +1,5 @@
+This document will guide you through creating a new component for questonary in user office software
+
 ## Update FieldConfig GraphQL fragment 
 Add new section in FieldConfig fragment to the src/graphql/template/fragment.fieldConfig.graphql
 This should correspond to fields you added in backend https://github.com/UserOfficeProject/user-office-backend/wiki/How-to-create-new-questionary-component
