@@ -1,8 +1,9 @@
-This document will guide you through creating a new component for questonary in user office software
+This document will guide you through creating a new component for questionary in user office software. Whenever the example code is provided it will be provided for a component called `Interval`
+You should start by reading the other part of this guide which talks about creating backend functionality. https://github.com/UserOfficeProject/user-office-backend/wiki/How-to-create-new-questionary-component
 
 ## Update FieldConfig GraphQL fragment 
-Add new section in FieldConfig fragment to the src/graphql/template/fragment.fieldConfig.graphql
-This should correspond to fields you added in backend https://github.com/UserOfficeProject/user-office-backend/wiki/How-to-create-new-questionary-component
+Let's start by adding new section in FieldConfig fragment to the src/graphql/template/fragment.fieldConfig.graphql
+This should correspond to fields you added in backend earlier
 Example
 ```
   ... on IntervalConfig {
@@ -20,6 +21,8 @@ Create new folder in src/components/questionary/questionaryComponents where to k
 ## Create Definition
 In the folder, you just created, create a new file e.g. IntervalDefinition.ts 
 This file will be your component definition and it conforms with the `QuestionaryComponentDefinition` interface
+This definition file is used as a facade single entry point from the questionary engine to the component.
+
 Here are the field names and description the definition has
 
  Property | Type | Description 
@@ -48,7 +51,6 @@ const registry = [
 
 ## Create QuestionaryComponent
 This is the main component shown in the questionary to the user to collect an answer.
-Essentially component can be anything you want.
 To communicate to the outside world the questionary component accepts props of type BasicComponentProps 
 ```
 interface BasicComponentProps {
@@ -59,7 +61,7 @@ interface BasicComponentProps {
 }
 ```
 the `answer` is the object containing information about the answer, including the question. This data type is generated on the server and is located in SDK in the client
-call `onComplete` when the user enters the answer. This could be finishing entering text or selecting an option in the dropdown, etc. After calling `onComplete` the whole form will be re-rendered
+call `onComplete` when the user enters the answer. This could be finishing entering text or selecting an option in the dropdown, etc. After calling `onComplete` the whole form will be re-rendered. 
 touched and errors are properties coming from Formik, so you can use these to display errors or perform UI tweaks. You can read more about it here https://formik.org/docs/api/formik
 
 ## Create QuestionForm
@@ -108,4 +110,6 @@ This form purpose is:
 - override the default values that were specified in the Question.
 - specify a dependency on other questions if needed. See FormikUICustomDependencySelector
 
+## Check your component
+By adding your component to the component registry in the step above component should show up in the template editor under `Add question` menu. It will use icon and name from component definition to render the menu item.
 
