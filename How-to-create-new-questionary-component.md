@@ -24,16 +24,16 @@ Here are the field names and description the definition has
  --- | :-- | :-- 
  dataType | DataType | The enum value from DataType 
  name | string | A human readable name 
- questionaryComponent | (props: BasicComponentProps) => JSX.Element \| null | The main component that is rendered in the questionary and visible by user 
- questionForm | () => FormComponent<Question> | A form used in administration panel to define a question (more on that below)  
+ questionaryComponent | (props: BasicComponentProps) => JSX.Element \| null | The main component that is rendered in the questionary and visible by user (more on this below)  
+ questionForm | () => FormComponent<Question> | A form used in administration panel to define a question (more on this below)  
  questionTemplateRelationForm | () => FormComponent<QuestionTemplateRelation> | A form used in administration panel to define a question template relation (more on that below) 
  answerRenderer | (props: { answer: Answer }) => JSX.Element \| null | Quick rendering of the answer  
  createYupValidationSchema | ((field: Answer) => object) \| null | Yup validation rules for the answer
- readonly | boolean;  | if true then no answer will be produced. This could be used for special or decorative components
- creatable | boolean;  | if true then the question can be added to a questionary
+ readonly | boolean;  | if true then no answer will be produced. This could be set to true for special or decorative components
+ creatable | boolean;  | if true then the question can be added to a questionary. Could be set to false for special purpose components
  icon | JSX.Element | The icon for component 
 
-After specifying component definition you need to register it by adding the reference in the `registry` array in src/components/questionary/QuestionaryComponentRegistry.tsx
+After specifying component definition you need to register it by adding the reference in the `registry` array variable in src/components/questionary/QuestionaryComponentRegistry.tsx
 ```
 const registry = [
   booleanDefinition,
@@ -56,14 +56,14 @@ interface BasicComponentProps {
   errors: any;
 }
 ```
-the `answer` is the object containing information all the data about the answer, including the question. This data type is generated on the server and is located in SDK in the client
+the `answer` is the object containing information about the answer, including the question. This data type is generated on the server and is located in SDK in the client
 call `onComplete` when the user enters the answer. This could be finishing entering text or selecting an option in the dropdown, etc. After calling `onComplete` the whole form will be re-rendered
 touched and errors are properties coming from Formik, so you can use these to display errors or perform UI tweaks. You can read more about it here https://formik.org/docs/api/formik
 
 ## Create QuestionForm
-This is the form used in the administration panel to render the form that configures question. 
+This is the form used in the administration panel to render the form that configures questions. 
 Essentially component can be anything you want.
-To communicate to the outside world the questionary component accepts props of type FormProps<Question>
+To communicate to the outside world the QuestionForm accepts props of type FormProps<Question>
 ```
 interface FormProps<ValueObjectType> {
   field: ValueObjectType;
@@ -85,12 +85,25 @@ dispatch({
 ```
 closeMe - request window to be closed
 
-You can have anything you like here but there are few React components to make constructing the form easier.
+You can have anything you like here but there are few React components to make constructing this form much easier.
 
 QuestionFormShell 
 - a wrapper that wraps your content in formik form, 
 - includes form buttons 
 - dispatches save event when saving
 - closes the window when done
+- accepts yup validation form for your fields that are specified as children
 
-Stub with placholders and see if everything renders so far
+TitledContainer
+- visually groups multiple related inputs together
+- accept the label as a parameter
+
+
+## Create QuestionTemplateRelationForm
+NOTE: This form is very similar to QuestionForm and there is a plan to reduce the duplicated code between the two
+QuestionTemplateRelationForm is used in the administration panel to render the form that configures question relation to the template. 
+This form purpose is:
+- override the default values that were specified in the Question.
+- specify a dependency on other questions if needed. See FormikUICustomDependencySelector
+
+
