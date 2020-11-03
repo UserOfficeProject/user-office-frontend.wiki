@@ -1,5 +1,7 @@
-## Update field config Graphql query
-Add new FieldConfig fragment to the src/graphql/template/fragment.fieldConfig.graphql e.g.
+## Update FieldConfig GraphQL fragment 
+Add new section in FieldConfig fragment to the src/graphql/template/fragment.fieldConfig.graphql
+This should correspond to fields you added in backend https://github.com/UserOfficeProject/user-office-backend/wiki/How-to-create-new-questionary-component
+Example
 ```
   ... on IntervalConfig {
     units
@@ -10,8 +12,8 @@ Add new FieldConfig fragment to the src/graphql/template/fragment.fieldConfig.gr
   }
 ```
 
-## Add new folder to keep files for your component
-Create new folder in src/components/questionary/questionaryComponents e.g. `Interval`
+## Add new folder for your component
+Create new folder in src/components/questionary/questionaryComponents where to keep all component files. e.g. `Interval`
 
 ## Create Definition
 In the folder, you just created, create a new file e.g. IntervalDefinition.ts 
