@@ -3,7 +3,7 @@ You should start by reading the other part of this guide which talks about creat
 
 ## Update FieldConfig GraphQL fragment 
 Let's start by adding new section in FieldConfig fragment to the src/graphql/template/fragment.fieldConfig.graphql
-This should correspond to fields you added in backend earlier
+This should correspond to fields you added in the backend earlier
 Example
 ```
   ... on IntervalConfig {
@@ -15,8 +15,8 @@ Example
   }
 ```
 
-## Add new folder for your component
-Create new folder in src/components/questionary/questionaryComponents where to keep all component files. e.g. `Interval`
+## Add a new folder for your component
+Create a new folder in src/components/questionary/questionaryComponents where to keep all component files. e.g. `Interval`
 
 ## Create Definition
 In the folder, you just created, create a new file e.g. IntervalDefinition.ts 
@@ -32,13 +32,13 @@ Here are the field names and description the definition has
  questionaryComponent | (props: BasicComponentProps) => JSX.Element \| null | The main component that is rendered in the questionary and visible by user (more on this below)  
  questionForm | () => FormComponent<Question> | A form used in administration panel to define a question (more on this below)  
  questionTemplateRelationForm | () => FormComponent<QuestionTemplateRelation> | A form used in administration panel to define a question template relation (more on that below) 
- answerRenderer | (props: { answer: Answer }) => JSX.Element \| null | Quick rendering of the answer  
+ renderers |   {questionRenderer: (props: { question: Question;}) => JSX.Element \| null; answerRenderer: (props: { answer: Answer }) => JSX.Element \| null;} \| null | Rendering of the question and answer that is displayed in the review, you can import and use the `defaultRenderer` for this field for the default behaviour. If you want to exclude your question from review completely you can set renderers to `undefined`   
  createYupValidationSchema | ((field: Answer) => object) \| null | Yup validation rules for the answer
  readonly | boolean;  | if true then no answer will be produced. This could be set to true for special or decorative components
  creatable | boolean;  | if true then the question can be added to a questionary. Could be set to false for special purpose components
  icon | JSX.Element | The icon for component 
 
-After specifying component definition you need to register it by adding the reference in the `registry` array variable in src/components/questionary/QuestionaryComponentRegistry.tsx
+After specifying the component definition you need to register it by adding the reference in the `registry` array variable in src/components/questionary/QuestionaryComponentRegistry.tsx
 ```
 const registry = [
   booleanDefinition,
@@ -76,9 +76,9 @@ interface FormProps<ValueObjectType> {
   closeMe: () => any;
 } 
 ```
-field is of type Question which contains data like question text, datatype, etc...
+the field is of type Question which contains data like question text, datatype, etc...
 `template` an object containing whole template
-`dispatch` could be used for more advanced communication to questionary engine. To save the question dispatch event 
+`dispatch` could be used for more advanced communication to the questionary engine. To save the question dispatch event 
 ```
 dispatch({
             type: EventType.UPDATE_QUESTION_REQUESTED,
@@ -105,11 +105,11 @@ TitledContainer
 
 ## Create QuestionTemplateRelationForm
 NOTE: This form is very similar to QuestionForm and there is a plan to reduce the duplicated code between the two
-QuestionTemplateRelationForm is used in the administration panel to render the form that configures question relation to the template. 
+QuestionTemplateRelationForm is used in the administration panel to render the form that configures question related to the template. 
 This form purpose is:
 - override the default values that were specified in the Question.
 - specify a dependency on other questions if needed. See FormikUICustomDependencySelector
 
 ## Check your component
-By adding your component to the component registry in the step above component should show up in the template editor under `Add question` menu. It will use icon and name from component definition to render the menu item.
+By adding your component to the component registry in the step above component should show up in the template editor under the `Add question` menu. It will use icon and name from component definition to render the menu item.
 
